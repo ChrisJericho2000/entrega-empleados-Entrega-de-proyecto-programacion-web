@@ -1,0 +1,17 @@
+Proyecto: Empleados - Empresa (API REST en Node.js/Express + Frontend en React/Vite + MySQL)
+
+1. Base de datos (MySQL):
+   - Asegurarse de que el servicio de MySQL este activo.
+   - Crear o importar la base de datos y tablas correspondientes del proyecto.
+
+2. Backend (api-rest-node):
+   - Entrar a la carpeta api-rest-node.
+   - Crear el archivo .env con las credenciales de conexion a MySQL y puerto (por defecto 3000).
+   - Ejecutar: npm install
+   - Ejecutar: npm run dev
+
+3. Frontend (frontend-empresa):
+   - Entrar a la carpeta frontend-empresa.
+   - Ejecutar: npm install
+   - Ejecutar: npm run dev
+   - Abrir la URL local que muestra Vite en el navegador (por defecto http://localhost:5173).
