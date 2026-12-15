@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Empleados</title>
+  <!-- Bootstrap 5 CSS para diseño elegante -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container my-5">
+    <div class="row mb-4">
+      <div class="col">
+        <h1 class="display-6 text-primary">Lista de Empleados</h1>
+        <p class="text-muted">Vista conectada a la API REST de Node.js y MySQL</p>
+      </div>
+    </div>
+
+    <!-- Tabla donde se mostrarán los datos -->
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Nombre</th>
+              <th>NSS</th>
+              <th>Fecha Nacimiento</th>
+              <th>Dirección</th>
+              <th>Sexo</th>
+            </tr>
+          </thead>
+          <tbody id="empleados-body">
+            <tr>
+              <td colspan="5" class="text-center text-muted">Cargando datos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript para consumir la API -->
+  <script>
+    async function cargarEmpleados() {
+      try {
+        const respuesta = await fetch('/api/employees');
+        const empleados = await respuesta.json();
+
+        const tbody = document.getElementById('empleados-body');
+        tbody.innerHTML = '';
+
+        if (empleados.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center">No hay empleados registrados.</td></tr>`;
+          return;
+        }
+
+        empleados.forEach(emp => {
+          const fila = document.createElement('tr');
+          // Formateamos la fecha si existe
+          const fecha = emp.fechaNac ? new Date(emp.fechaNac).toLocaleDateString('es-MX') : 'N/A';
+          
+          fila.innerHTML = `
+            <td><strong>${emp.nombreEmpleado || 'Sin nombre'}</strong></td>
+            <td>${emp.nss || 'N/A'}</td>
+            <td>${fecha}</td>
+            <td>${emp.dir || 'N/A'}</td>
+            <td><span class="badge ${emp.sexo === 'm' ? 'bg-info' : 'bg-pink text-dark'}">${emp.sexo ? emp.sexo.toUpperCase() : 'N/A'}</span></td>
+          `;
+          tbody.appendChild(fila);
+        });
+
+      } catch (error) {
+        console.error('Error al obtener datos:', error);
+        document.getElementById('empleados-body').innerHTML = `
+          <tr><td colspan="5" class="text-center text-danger">Error al cargar la información de la API.</td></tr>
+        `;
+      }
+    }
+
+    // Ejecutamos la función al cargar la página
+    cargarEmpleados();
+  </script>
+</body>
+</html>
